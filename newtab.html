@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Streakboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#today" aria-label="Streakboard home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2v3m0 14v3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M2 12h3m14 0h3M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12"/><circle cx="12" cy="12" r="4"/></svg>
+          </span>
+          <span>Streakboard</span>
+        </a>
+        <div class="topbar-actions">
+          <p class="today-label" id="today-label"></p>
+          <button class="icon-button" id="settings-button" type="button" aria-label="Open settings" title="Settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21h-4v-.1A1.7 1.7 0 0 0 8.6 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H3v-4h.1A1.7 1.7 0 0 0 4.6 8.6a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V3h4v.1A1.7 1.7 0 0 0 15.4 4a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.4 8.4c.14.39.36.73.66 1 .3.27.68.42 1.08.43H21v4h-.1a1.7 1.7 0 0 0-1.5 1.17Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="hero" id="today" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">Keep the promises<br />you make to yourself.</h1>
+          <p class="hero-subtitle" id="hero-subtitle">A clear view of the few things that make everything else fall into place.</p>
+        </div>
+        <div class="score-card" aria-label="Today's progress">
+          <div class="progress-ring" id="progress-ring" style="--progress: 0">
+            <div class="progress-ring-inner">
+              <strong id="progress-value">0%</strong>
+              <span>today</span>
+            </div>
+          </div>
+          <div class="score-copy">
+            <span class="score-label">Current streak</span>
+            <strong><span id="streak-value">0</span> <small>days</small></strong>
+            <span id="score-note">Start with one check-in.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="time-panel" aria-label="Time progress">
+        <div class="time-overview">
+          <span><strong id="days-remaining">0 days</strong> / <strong id="weeks-remaining">0 weeks</strong> until the end of the year</span>
+          <strong id="year-percentage">0%</strong>
+        </div>
+        <div class="progress-track"><span id="year-progress"></span></div>
+        <div class="period-grid">
+          <span>Day <strong id="day-percentage">0%</strong></span>
+          <span>Week <strong id="week-percentage">0%</strong></span>
+          <span>Month <strong id="month-percentage">0%</strong></span>
+          <span>Year <strong id="year-detail-percentage">0%</strong></span>
+          <span title="Based on an 80-year lifespan">Life <strong id="life-percentage">Set age</strong></span>
+        </div>
+      </section>
+
+      <section class="todos-section" aria-labelledby="todos-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Make it concrete</p>
+            <h2 id="todos-title"><span id="todo-count">0</span> <span id="todo-label">TODOs</span></h2>
+          </div>
+          <button class="text-button" id="clear-completed" type="button" hidden>Clear completed</button>
+        </div>
+
+        <form class="todo-form" id="todo-form">
+          <label class="sr-only" for="todo-input">Add a TODO</label>
+          <input id="todo-input" name="todo" type="text" maxlength="120" autocomplete="off" placeholder="What needs to happen today?" />
+          <button type="submit" aria-label="Add TODO">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </form>
+        <ul class="todo-list" id="todo-list"></ul>
+        <div class="empty-state" id="todo-empty">
+          <span aria-hidden="true">✓</span>
+          <p>Your slate is clear. Add one meaningful next step.</p>
+        </div>
+      </section>
+
+      <section class="habits-section" aria-labelledby="habits-title">
+        <div class="section-heading habits-heading">
+          <div>
+            <p class="section-kicker">Show up, then repeat</p>
+            <h2 id="habits-title">Your consistency</h2>
+          </div>
+          <p>Click any square to record a day.</p>
+        </div>
+        <div class="habit-list" id="habit-list"></div>
+      </section>
+
+      <footer>
+        <span>Small actions compound.</span>
+        <span>Everything stays on this device.</span>
+      </footer>
+    </main>
+
+    <dialog class="settings-dialog" id="settings-dialog">
+      <form method="dialog" class="dialog-frame" id="settings-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="section-kicker">Make it yours</p>
+            <h2>Settings</h2>
+          </div>
+          <button class="icon-button" value="cancel" aria-label="Close settings" type="submit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+
+        <label class="field-label" for="name-input">Your name <span>Optional</span></label>
+        <input class="settings-input" id="name-input" type="text" maxlength="40" placeholder="What should we call you?" />
+
+        <label class="field-label age-label" for="age-input">Your age <span>Optional</span></label>
+        <input class="settings-input" id="age-input" type="number" min="0" max="120" step="1" inputmode="numeric" placeholder="e.g. 32" />
+        <p class="field-help">Used only to estimate Life progress against an 80-year average lifespan.</p>
+
+        <div class="habit-settings-heading">
+          <label class="field-label">Habits <span>Up to 6</span></label>
+          <button class="text-button" id="add-habit-button" type="button">+ Add habit</button>
+        </div>
+        <div class="habit-settings-list" id="habit-settings-list"></div>
+
+        <div class="dialog-actions">
+          <button class="danger-button" id="reset-button" type="button">Reset all data</button>
+          <button class="primary-button" id="save-settings-button" type="button">Save changes</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <template id="todo-template">
+      <li class="todo-item">
+        <label class="todo-check">
+          <input type="checkbox" />
+          <span aria-hidden="true"><svg viewBox="0 0 18 18"><path d="m4.2 9.2 3 3 6.8-7"/></svg></span>
+        </label>
+        <span class="todo-text"></span>
+        <button class="todo-delete" type="button" aria-label="Delete TODO">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v5m4-5v5"/></svg>
+        </button>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
